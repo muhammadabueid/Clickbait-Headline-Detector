@@ -1,0 +1,24 @@
+{
+  "notebook_reported": {
+    "source": "models/clickbait_ml_baseline.ipynb, Section 7 output (as reported by the original notebook run; not re-measured)",
+    "selected_model": "Linear SVM",
+    "selection_criterion": "Highest F1-score among the four evaluated models",
+    "split": {"train": 25600, "test": 6400, "test_per_class": 3200},
+    "comparison": [
+      {"model": "Linear SVM", "accuracy": 0.9744, "precision": 0.9753, "recall": 0.9734, "f1": 0.9744},
+      {"model": "Multinomial Naive Bayes", "accuracy": 0.9694, "precision": 0.9627, "recall": 0.9766, "f1": 0.9696},
+      {"model": "Logistic Regression", "accuracy": 0.9678, "precision": 0.9737, "recall": 0.9616, "f1": 0.9676},
+      {"model": "Random Forest", "accuracy": 0.9595, "precision": 0.9620, "recall": 0.9569, "f1": 0.9594}
+    ]
+  },
+  "dataset": {
+    "name": "Clickbait dataset (Kaggle, amananandrai/clickbait-dataset)",
+    "total": 32000, "non_clickbait": 16001, "clickbait": 15999, "language": "English"
+  },
+  "methodology": {
+    "cleaning": "Remove URLs, collapse whitespace, strip. Case, digits and punctuation are kept.",
+    "split": "80/20 stratified, random_state=42",
+    "vectorizer": "TfidfVectorizer(ngram_range=(1, 2), max_features=10000, sublinear_tf=True), fitted on the training split only",
+    "classifier": "LinearSVC(C=1.0, max_iter=2000, random_state=42)"
+  }
+}

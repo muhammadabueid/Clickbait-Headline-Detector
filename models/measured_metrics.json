@@ -1,0 +1,28 @@
+{
+  "measured_at": "2026-11-30T23:24:03+00:00",
+  "artifact_sha256": "1a442b16613cbaac56d1381ddc6230b02d1922826e70f2a809aa98122fa72654",
+  "sklearn_version": "1.9.1",
+  "evaluation_set": "Notebook split: 80/20 stratified, random_state=42 (n=6400)",
+  "n_test": 6400,
+  "accuracy": 0.9741,
+  "precision": 0.9755,
+  "recall": 0.9725,
+  "f1": 0.974,
+  "confusion_matrix": {
+    "labels": [
+      "Non-Clickbait",
+      "Clickbait"
+    ],
+    "matrix": [
+      [
+        3122,
+        78
+      ],
+      [
+        88,
+        3112
+      ]
+    ]
+  },
+  "caveat": "Measured on the notebook's test split using the saved artifact. The artifact's own training split is not verified, so this is not guaranteed to be a held-out estimate, and it is not real-world accuracy."
+}
