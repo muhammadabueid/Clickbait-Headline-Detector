@@ -1,4 +1,5 @@
 import io
+import math
 
 from fastapi.testclient import TestClient
 
@@ -59,7 +60,8 @@ def test_clean_headline_matches_notebook():
 def test_predict_valid(client):
     a = client.post("/api/predict", json={"headline": CB}).json()
     assert a["prediction"] == 1 and a["label"] == "Clickbait" and a["score"] > 0 and a["id"] and a["model_name"] == "Linear SVM"
-    assert a["top_terms"] and "probab" not in a and "confidence" not in a
+    expected_confidence = round(100 / (1 + math.exp(-abs(a["score"]))), 2)
+    assert a["top_terms"] and abs(a["confidence"] - expected_confidence) <= 0.01
     b = client.post("/api/predict", json={"headline": NCB, "save": False}).json()
     assert b["prediction"] == 0 and b["score"] < 0 and b["id"] is None
 

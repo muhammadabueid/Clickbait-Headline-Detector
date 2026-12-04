@@ -15,15 +15,15 @@ describe('Analyze page', () => {
     expect(spy).not.toHaveBeenCalled()
   })
 
-  it('shows the real API result, score explanation and no confidence percentage', async () => {
-    vi.spyOn(api, 'predict').mockResolvedValue({ id: 1, headline: 'You Won’t Believe This', prediction: 1, label: 'Clickbait', score: 1.234, top_terms: [{ term: 'you', weight: 0.5 }], model_name: 'Linear SVM', created_at: new Date().toISOString() })
+  it('shows confidence and explains how it is calculated', async () => {
+    vi.spyOn(api, 'predict').mockResolvedValue({ id: 1, headline: 'You Won’t Believe This', prediction: 1, label: 'Clickbait', score: 1.234, confidence: 77.45, top_terms: [{ term: 'you', weight: 0.5 }], model_name: 'Linear SVM', created_at: new Date().toISOString() })
     wrap()
     fireEvent.change(screen.getByLabelText('Headline'), { target: { value: 'You Won’t Believe This' } })
     fireEvent.click(screen.getByRole('button', { name: /^analyze$/i }))
-    expect(await screen.findByText('+1.234')).toBeInTheDocument()
+    expect(await screen.findByText('77.45%')).toBeInTheDocument()
     expect(screen.getByText('Linear SVM')).toBeInTheDocument()
-    expect(screen.getByText(/not a probability/i)).toBeInTheDocument()
-    expect(screen.queryByText(/%/)).not.toBeInTheDocument()
+    expect(screen.getByText(/not a calibrated probability/i)).toBeInTheDocument()
+    expect(screen.queryByText('+1.234')).not.toBeInTheDocument()
   })
 
   it('surfaces API errors', async () => {

@@ -19,6 +19,7 @@ class Settings:
     metadata_path: Path = field(default_factory=lambda: Path(_env("MODEL_METADATA_PATH", str(REPO_DIR / "models" / "model_metadata.json"))))
     measured_metrics_path: Path = field(default_factory=lambda: Path(_env("MEASURED_METRICS_PATH", str(REPO_DIR / "models" / "measured_metrics.json"))))
     database_path: Path = field(default_factory=lambda: Path(_env("DATABASE_PATH", str(BACKEND_DIR / "data" / "history.db"))))
+    database_url: str = field(default_factory=lambda: _env("DATABASE_URL", "").strip())
     cors_origins: tuple = field(default_factory=lambda: tuple(o.strip() for o in _env("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()))
     max_upload_mb: int = field(default_factory=lambda: int(_env("MAX_UPLOAD_MB", "5")))
     max_headline_chars: int = field(default_factory=lambda: int(_env("MAX_HEADLINE_CHARS", "500")))

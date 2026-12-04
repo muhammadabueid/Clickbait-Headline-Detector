@@ -114,7 +114,9 @@ class ModelService:
                 for j in order[: self.top_terms]:
                     if (p == 1 and contrib[j] > 0) or (p == 0 and contrib[j] < 0):
                         terms.append({"term": str(vocab[idx[j]]), "weight": round(float(contrib[j]), 4)})
-            out.append({"prediction": p, "label": LABELS[p], "score": round(float(s), 4), "top_terms": terms})
+            confidence = 100 / (1 + np.exp(-abs(float(s))))
+            out.append({"prediction": p, "label": LABELS[p], "score": round(float(s), 4),
+                        "confidence": round(float(confidence), 2), "top_terms": terms})
         return out
 
     # ---- introspection (real values read from the loaded artifact) ------

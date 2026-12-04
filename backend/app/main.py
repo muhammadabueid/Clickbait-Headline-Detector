@@ -21,7 +21,10 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         svc = ModelService(settings.model_path, settings.model_expected_sha256)
         svc.load()  # once, at startup
         app.state.model_service = svc
-        app.state.db = Database(settings.database_path)
+        app.state.db = Database(
+            settings.database_path,
+            database_url=settings.database_url or None,
+        )
         yield
 
     app = FastAPI(title="ClickGuard AI API", version="1.0.0", lifespan=lifespan,

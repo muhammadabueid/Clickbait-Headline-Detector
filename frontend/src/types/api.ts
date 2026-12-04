@@ -1,6 +1,6 @@
 export interface TermWeight { term: string; weight: number }
 export interface PredictionResult {
-  id: number | null; headline: string; prediction: 0 | 1; label: string; score: number
+  id: number | null; headline: string; prediction: 0 | 1; label: string; score: number; confidence: number
   top_terms: TermWeight[]; model_name: string; created_at: string
 }
 export interface SkippedRow { row: number; reason: string; value: string | null }

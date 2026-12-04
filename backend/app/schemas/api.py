@@ -17,7 +17,8 @@ class PredictionResult(BaseModel):
     headline: str
     prediction: int = Field(..., description="1 = Clickbait, 0 = Non-Clickbait")
     label: str
-    score: float = Field(..., description="Raw Linear SVM decision value (signed margin). NOT a probability.")
+    score: float = Field(..., description="Raw Linear SVM decision value (signed margin).")
+    confidence: float = Field(..., description="Sigmoid-transformed absolute SVM margin (percent); not calibrated.")
     top_terms: list[TermWeight] = []
     model_name: str
     created_at: str

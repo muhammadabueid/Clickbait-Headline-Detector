@@ -64,14 +64,14 @@ export default function Analyze() {
                 <dl className="grid grid-cols-2 gap-3">
                   <div><dt className="text-xs text-slate-500">{t('common.prediction')}</dt><dd className="mt-0.5"><LabelBadge prediction={res.prediction} /></dd></div>
                   <div><dt className="text-xs text-slate-500">{t('common.model')}</dt><dd className="font-medium">{res.model_name}</dd></div>
-                  <div><dt className="text-xs text-slate-500">{t('common.score')}</dt><dd className="font-mono font-medium" dir="ltr">{res.score > 0 ? '+' : ''}{res.score.toFixed(3)}</dd></div>
+                  <div><dt className="text-xs text-slate-500">{t('common.confidence')}</dt><dd className="font-mono text-lg font-semibold text-navy" dir="ltr">{res.confidence.toFixed(2)}%</dd></div>
                   <div><dt className="text-xs text-slate-500">{t('an.at')}</dt><dd className="font-medium">{fmtDate(res.created_at, locale)}</dd></div>
                 </dl>
                 <div>
                   <div className="mb-1.5 text-xs font-semibold text-slate-500">{t('an.terms')}</div>
                   {res.top_terms.length ? <div className="flex flex-wrap gap-1.5">{res.top_terms.map((x) => <span key={x.term} dir="ltr" className={cn('rounded-md px-2 py-0.5 text-xs font-medium', cb ? 'bg-orange-50 text-orange-700' : 'bg-emerald-50 text-emerald-700')}>{x.term}</span>)}</div> : <span className="text-xs text-slate-400">{t('an.terms.none')}</span>}
                 </div>
-                <div className="flex gap-2 rounded-lg bg-blue-50 p-3 text-xs text-blue-900"><Info size={16} className="mt-0.5 shrink-0" /><div><b>{t('an.score.t')}.</b> {t('an.score.d')}</div></div>
+                <div className="flex gap-2 rounded-lg bg-blue-50 p-3 text-xs text-blue-900"><Info size={16} className="mt-0.5 shrink-0" /><div><b>{t('an.confidence.t')}.</b> {t('an.confidence.d')}</div></div>
                 <p className="text-xs text-slate-400">{t('an.limit')}</p>
               </div>
             </div>
